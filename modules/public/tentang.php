@@ -38,6 +38,16 @@ foreach($prokerAll as $pk) {
 $stmtGaleri = $pdo->query("SELECT * FROM galeri ORDER BY tanggal DESC");
 $galeriAll = $stmtGaleri->fetchAll(PDO::FETCH_ASSOC);
 
+// Ambil semua informasi kabinet (kabinet menjabat tampil pertama/default)
+$kabinetAll = [];
+try {
+    $stmtKabinet = $pdo->query("SELECT * FROM kabinet ORDER BY is_aktif DESC, id_kabinet DESC");
+    $kabinetAll = $stmtKabinet->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $kabinetAll = [];
+}
+$kabinetDefault = !empty($kabinetAll) ? $kabinetAll[0] : null;
+
 // Ambil semua media partner
 $stmtPartner = $pdo->query("SELECT * FROM media_partner ORDER BY id_partner ASC");
 $partnerAll = $stmtPartner->fetchAll(PDO::FETCH_ASSOC);
@@ -77,6 +87,53 @@ $partnerAll = $stmtPartner->fetchAll(PDO::FETCH_ASSOC);
       <p>Himpunan Mahasiswa Perencanaan Wilayah dan Kota adalah organisasi kemahasiswaan yang bernaung di bawah naungan Program Studi Perencanaan Wilayah & Kota yang resmi terbentuk pada 17 Desember 2022. Himpunan Mahasiswa menjadi media bagi mahasiswa Perencanaan Wilayah dan Kota untuk mengembangkan keterampilan, kepribadian, serta pola pikir sehingga nantinya dapat diterapkan di lingkup masyarakat.</p>
     </div>
 </section>
+
+<?php if (!empty($kabinetAll) && !empty($kabinetDefault)): ?>
+<section id="kabinet">
+    <!-- INFORMASI KABINET -->
+    <div class="tentang-divider" data-aos="fade-up">
+      <div class="line"></div>
+      <h2>INFORMASI KABINET</h2>
+      <div class="line"></div>
+    </div>
+
+    <!-- Dropdown Pilih Kabinet -->
+    <div class="tentang-tahun-filter-wrap" style="max-width: 900px; margin: 0 auto 1.25rem auto; padding: 0 1rem; display: flex; justify-content: center; box-sizing: border-box;" data-aos="fade-up">
+      <select id="selectKabinet" class="search-input" style="width: 310px; max-width: 100%; padding: 8px 16px; font-size: 0.85rem; border-radius: 5px; cursor: pointer; background: #ffffff; color: #000000; box-sizing: border-box;" aria-label="Pilih Kabinet">
+        <?php foreach ($kabinetAll as $idx => $kb): ?>
+          <?php
+            $kbImg = (!empty($kb['gambar']) && file_exists('../../assets/image/kabinet/' . $kb['gambar']))
+                ? '../../assets/image/kabinet/' . $kb['gambar']
+                : '../../assets/image/logo_hmpwk.jpg';
+            $labelStatus = ((int)($kb['is_aktif'] ?? 0) === 1) ? ' (Menjabat)' : '';
+          ?>
+          <option value="<?= (int)$kb['id_kabinet'] ?>"
+                  data-nama="<?= htmlspecialchars($kb['nama_kabinet']) ?>"
+                  data-deskripsi="<?= htmlspecialchars($kb['deskripsi']) ?>"
+                  data-gambar="<?= htmlspecialchars($kbImg) ?>"
+                  <?= ($idx === 0) ? 'selected' : '' ?>>
+            <?= htmlspecialchars($kb['nama_kabinet'] . $labelStatus) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+    </div>
+
+    <!-- Box Abu-abu Kabinet (Gaya sama seperti HMPWK FST UBB + Gambar) -->
+    <?php
+      $defImg = (!empty($kabinetDefault['gambar']) && file_exists('../../assets/image/kabinet/' . $kabinetDefault['gambar']))
+          ? '../../assets/image/kabinet/' . $kabinetDefault['gambar']
+          : '../../assets/image/logo_hmpwk.jpg';
+    ?>
+    <div class="tentang-desc-box" style="margin: 0 auto 2.5rem auto;" data-aos="flip-down">
+      <img id="kabinetImg"
+           src="<?= htmlspecialchars($defImg) ?>"
+           alt="<?= htmlspecialchars($kabinetDefault['nama_kabinet']) ?>"
+           style="max-width: 260px; max-height: 220px; width: auto; height: auto; object-fit: contain; border-radius: 8px; margin: 0 auto 1.25rem auto; display: block; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);">
+      <h2 id="kabinetNama"><?= htmlspecialchars($kabinetDefault['nama_kabinet']) ?></h2>
+      <p id="kabinetDeskripsi"><?= nl2br(htmlspecialchars($kabinetDefault['deskripsi'])) ?></p>
+    </div>
+</section>
+<?php endif; ?>
 
 <section id="struktur">
     <!-- STRUKTUR ORGANISASI -->

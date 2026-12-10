@@ -3,10 +3,11 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 21 Nov 2026 pada 10.24
+-- Waktu pembuatan: 10 Dec 2026 pada 13.12
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
+SET FOREIGN_KEY_CHECKS = 0;
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -107,11 +108,11 @@ CREATE TABLE `events` (
 --
 
 INSERT INTO `events` (`id_event`, `nama_event`, `jenis_event`, `deskripsi`, `waktu`, `gambar`, `kuota`, `pendaftaran_dibuka`, `biaya`, `link_guide`, `link_gc`) VALUES
-(1, 'Seminar URBANATION 2026', 'Seminar', 'URBANITION 2026 (atau terkadang disebut Urbanation) merupakan ajang kompetisi bergengsi tingkat nasional yang berfokus pada pemetaan spasial dan observasi lingkungan perkotaan. Lomba ini dirancang sebagai wadah ilmiah bagi mahasiswa maupun generasi muda kreatif untuk terjun langsung menganalisis realitas tatanan kota modern. Rangkaian acara ini memadukan studi komparatif lapangan (lomba) dengan peningkatan wawasan teoritis melalui seminar nasional dari praktisi tata kota, salah satunya dari instansi kedinasan seperti Dinas Cipta Karya, Tata Ruang, dan Pertanahan.\r\n\r\nBerikut adalah deskripsi lengkap, linimasa, dan fokus utama kompetisi URBANITION 2026:\r\n\r\nTema UtamaTahun ini, URBANITION mengusung tema \"Dynamics of Urban Settlements\" (Dinamika Permukiman Perkotaan). \r\n\r\nTema ini menantang para peserta untuk membedah, memetakan, dan mencari solusi atas berbagai kompleksitas kawasan hunian perkotaan mulai dari tata guna lahan, kepadatan penduduk, hingga aspek keberlanjutan lingkungan.\r\n\r\nMekanisme & Bentuk LombaKompetisi ini menuntut kerja tim yang analitis dan solutif melalui tiga tahapan utama:\r\n1. Survei Lapangan (Field Survey): Peserta melakukan observasi langsung ke titik wilayah yang ditentukan untuk mengumpulkan data spasial, sosial, dan fisik lingkungan perkotaan.\r\n2. Analisis Spasial & Pemetaan: Data yang diperoleh di lapangan diolah menggunakan metode pemetaan terukur guna menganalisis dinamika serta permasalahan permukiman kota.\r\n3. Presentasi Final & Seminar: Tim yang berhasil lolos ke babak final akan mempresentasikan temuan serta solusi desain/kebijakan mereka di hadapan dewan juri, yang kemudian dirangkaikan dengan seminar interaktif.\r\n\r\nLinimasa Kegiatan (Timeline)Aktivitas kompetisi ini berjalan secara intensif dengan jadwal sebagai berikut:\r\nPendaftaran Peserta: 10 Maret – 8 April 2026 Technical Meeting (TM): 10 April 2026 Survei Lapangan Serentak: 17 April 2026 Presentasi Final, Seminar, & Pengumuman Juara: 18 April 2026\r\n\r\nOutput Lomba bagi Peserta Melalui ajang ini, peserta tidak hanya berkompetisi memperebutkan gelar juara, tetapi juga mendapatkan pengalaman praktis dalam pemetaan tata kota (spatial mapping), memperluas jaringan (networking) dengan sesama pemerhati tata ruang, serta mendapatkan sertifikasi dan ilmu langsung dari pakar tata ruang melalui sesi seminar.', '2026-12-03', 'urbanation.png', 1, 1, 0, '', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
-(3, 'Seminar Nasional Penataan Ruang 2026', 'Seminar', 'Seminar Nasional Penataan Ruang 2026 merupakan forum ilmiah bergengsi yang menghadirkan akademisi, praktisi tata ruang, serta perwakilan instansi pemerintah untuk mendiskusikan dinamika regulasi tata ruang terbaru. Acara ini membedah isu-isu strategis seputar implementasi Peraturan Daerah tentang RTRW, tantangan integrasi kesesuaian kegiatan pemanfaatan ruang (KKPR), serta pemanfaatan teknologi digital dalam pengawasan ruang. Peserta akan mendapatkan pemahaman mendalam mengenai arah kebijakan penataan ruang nasional, teknik analisis regulasi, serta peluang keterlibatan publik dalam proses perencanaan. Seminar ini dirancang interaktif dengan sesi tanya jawab langsung serta pameran hasil studi kasus perencanaan tata ruang daerah dari berbagai wilayah di Indonesia.', '2026-10-15', 'tataruang.png', 150, 1, 0, '', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
-(4, 'Lomba Karya Tulis Ilmiah Perencanaan Kota 2026', 'Lomba', 'Lomba Karya Tulis Ilmiah (LKTI) Perencanaan Kota Tingkat Nasional mengundang seluruh mahasiswa S1 se-Indonesia untuk menyalurkan gagasan kreatif dan solutif terkait penataan kota masa depan. Mengusung tema Inovasi Tata Ruang Ramah Lingkungan dan Berkelanjutan, kompetisi ini menantang peserta untuk merumuskan konsep perencanaan kawasan yang adaptif terhadap perubahan iklim dan inklusif bagi seluruh lapisan masyarakat. Tahapan lomba terdiri dari seleksi abstrak, pengumpulan full paper, hingga presentasi finalis di hadapan juri pakar tata ruang. Selain meraih hadiah total puluhan juta rupiah, karya-karya terbaik peserta akan dipublikasikan dalam prosiding ber-ISBN dan direkomendasikan kepada dinas terkait.', '2026-11-18', 'kti.png', 80, 1, 50000, 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
-(5, 'Seminar Smart City & Sustainable Urban Future 2026', 'Seminar', 'Seminar Perencanaan Smart City & Sustainable Urban Future menghadirkan para ahli perencanaan kota dan praktisi teknologi informasi untuk membahas transformasi digital dalam tata kelola perkotaan modern. Seminar ini berfokus pada implementasi teknologi Internet of Things (IoT) untuk pemantauan lingkungan, pengelolaan transportasi cerdas, serta pengolahan Big Data geospasial demi mendukung pengambilan keputusan berbasis bukti (evidence-based planning). Peserta akan menyimak pemaparan materi simulasi analisis data perkotaan, studi kasus penerapan Smart Governance di kota-kota besar dunia, serta diskusi interaktif mengenai strategi integrasi infrastruktur digital dengan dokumen perencanaan ruang nasional.', '2026-11-20', 'smartcity.png', 1, 1, 0, '', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
-(6, 'Lomba Desain Kawasan Pesisir Tangguh Bencana 2026', 'Lomba', 'Lomba Desain Kawasan Pesisir Tangguh Bencana Tingkat Nasional menantang mahasiswa Perencanaan Wilayah dan Kota untuk merancang masterplan kawasan pesisir yang adaptif terhadap ancaman kenaikan permukaan air laut. Peserta dituntut menyusun tata ruang kawasan terpadu yang memadukan perlindungan ekosistem mangrove, penataan permukiman nelayan, dan penyediaan infrastruktur pemecah gelombang. Penilaian berfokus pada kedalaman analisis geospasial, kebaruan ide, fleksibilitas desain terhadap risiko abrasi, serta kelayakan ekonomi warga lokal. Seluruh tim finalis akan berkesempatan mempresentasikan karya rancangannya secara langsung di depan dewan juri ahli dan praktisi perencanaan tata ruang nasional.', '2026-12-05', 'desain.png', 50, 1, 75000, 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing');
+(1, 'Seminar URBANATION 2026', 'Seminar', 'URBANITION 2026 (atau terkadang disebut Urbanation) merupakan ajang kompetisi bergengsi tingkat nasional yang berfokus pada pemetaan spasial dan observasi lingkungan perkotaan. Lomba ini dirancang sebagai wadah ilmiah bagi mahasiswa maupun generasi muda kreatif untuk terjun langsung menganalisis realitas tatanan kota modern. Rangkaian acara ini memadukan studi komparatif lapangan (lomba) dengan peningkatan wawasan teoritis melalui seminar nasional dari praktisi tata kota, salah satunya dari instansi kedinasan seperti Dinas Cipta Karya, Tata Ruang, dan Pertanahan.\r\n\r\nBerikut adalah deskripsi lengkap, linimasa, dan fokus utama kompetisi URBANITION 2026:\r\n\r\nTema UtamaTahun ini, URBANITION mengusung tema \"Dynamics of Urban Settlements\" (Dinamika Permukiman Perkotaan). \r\n\r\nTema ini menantang para peserta untuk membedah, memetakan, dan mencari solusi atas berbagai kompleksitas kawasan hunian perkotaan mulai dari tata guna lahan, kepadatan penduduk, hingga aspek keberlanjutan lingkungan.\r\n\r\nMekanisme & Bentuk LombaKompetisi ini menuntut kerja tim yang analitis dan solutif melalui tiga tahapan utama:\r\n1. Survei Lapangan (Field Survey): Peserta melakukan observasi langsung ke titik wilayah yang ditentukan untuk mengumpulkan data spasial, sosial, dan fisik lingkungan perkotaan.\r\n2. Analisis Spasial & Pemetaan: Data yang diperoleh di lapangan diolah menggunakan metode pemetaan terukur guna menganalisis dinamika serta permasalahan permukiman kota.\r\n3. Presentasi Final & Seminar: Tim yang berhasil lolos ke babak final akan mempresentasikan temuan serta solusi desain/kebijakan mereka di hadapan dewan juri, yang kemudian dirangkaikan dengan seminar interaktif.\r\n\r\nLinimasa Kegiatan (Timeline)Aktivitas kompetisi ini berjalan secara intensif dengan jadwal sebagai berikut:\r\nPendaftaran Peserta: 10 Maret – 8 April 2026 Technical Meeting (TM): 10 April 2026 Survei Lapangan Serentak: 17 April 2026 Presentasi Final, Seminar, & Pengumuman Juara: 18 April 2026\r\n\r\nOutput Lomba bagi Peserta Melalui ajang ini, peserta tidak hanya berkompetisi memperebutkan gelar juara, tetapi juga mendapatkan pengalaman praktis dalam pemetaan tata kota (spatial mapping), memperluas jaringan (networking) dengan sesama pemerhati tata ruang, serta mendapatkan sertifikasi dan ilmu langsung dari pakar tata ruang melalui sesi seminar.', '2026-12-30', 'urbanation.png', 1, 0, 0, '', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
+(3, 'Seminar Nasional Penataan Ruang 2026', 'Seminar', 'Seminar Nasional Penataan Ruang 2026 merupakan forum ilmiah bergengsi yang menghadirkan akademisi, praktisi tata ruang, serta perwakilan instansi pemerintah untuk mendiskusikan dinamika regulasi tata ruang terbaru. Acara ini membedah isu-isu strategis seputar implementasi Peraturan Daerah tentang RTRW, tantangan integrasi kesesuaian kegiatan pemanfaatan ruang (KKPR), serta pemanfaatan teknologi digital dalam pengawasan ruang. Peserta akan mendapatkan pemahaman mendalam mengenai arah kebijakan penataan ruang nasional, teknik analisis regulasi, serta peluang keterlibatan publik dalam proses perencanaan. Seminar ini dirancang interaktif dengan sesi tanya jawab langsung serta pameran hasil studi kasus perencanaan tata ruang daerah dari berbagai wilayah di Indonesia.', '2026-12-26', 'tataruang.png', 150, 1, 0, '', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
+(4, 'Lomba Karya Tulis Ilmiah Perencanaan Kota 2026', 'Lomba', 'Lomba Karya Tulis Ilmiah (LKTI) Perencanaan Kota Tingkat Nasional mengundang seluruh mahasiswa S1 se-Indonesia untuk menyalurkan gagasan kreatif dan solutif terkait penataan kota masa depan. Mengusung tema Inovasi Tata Ruang Ramah Lingkungan dan Berkelanjutan, kompetisi ini menantang peserta untuk merumuskan konsep perencanaan kawasan yang adaptif terhadap perubahan iklim dan inklusif bagi seluruh lapisan masyarakat. Tahapan lomba terdiri dari seleksi abstrak, pengumpulan full paper, hingga presentasi finalis di hadapan juri pakar tata ruang. Selain meraih hadiah total puluhan juta rupiah, karya-karya terbaik peserta akan dipublikasikan dalam prosiding ber-ISBN dan direkomendasikan kepada dinas terkait.', '2027-01-02', 'kti.png', 80, 1, 50000, 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
+(5, 'Seminar Smart City & Sustainable Urban Future 2026', 'Seminar', 'Seminar Perencanaan Smart City & Sustainable Urban Future menghadirkan para ahli perencanaan kota dan praktisi teknologi informasi untuk membahas transformasi digital dalam tata kelola perkotaan modern. Seminar ini berfokus pada implementasi teknologi Internet of Things (IoT) untuk pemantauan lingkungan, pengelolaan transportasi cerdas, serta pengolahan Big Data geospasial demi mendukung pengambilan keputusan berbasis bukti (evidence-based planning). Peserta akan menyimak pemaparan materi simulasi analisis data perkotaan, studi kasus penerapan Smart Governance di kota-kota besar dunia, serta diskusi interaktif mengenai strategi integrasi infrastruktur digital dengan dokumen perencanaan ruang nasional.', '2026-12-30', 'smartcity.png', 1, 0, 0, '', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing'),
+(6, 'Lomba Desain Kawasan Pesisir Tangguh Bencana 2026', 'Lomba', 'Lomba Desain Kawasan Pesisir Tangguh Bencana Tingkat Nasional menantang mahasiswa Perencanaan Wilayah dan Kota untuk merancang masterplan kawasan pesisir yang adaptif terhadap ancaman kenaikan permukaan air laut. Peserta dituntut menyusun tata ruang kawasan terpadu yang memadukan perlindungan ekosistem mangrove, penataan permukiman nelayan, dan penyediaan infrastruktur pemecah gelombang. Penilaian berfokus pada kedalaman analisis geospasial, kebaruan ide, fleksibilitas desain terhadap risiko abrasi, serta kelayakan ekonomi warga lokal. Seluruh tim finalis akan berkesempatan mempresentasikan karya rancangannya secara langsung di depan dewan juri ahli dan praktisi perencanaan tata ruang nasional.', '2026-12-31', 'desain.png', 50, 1, 75000, 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing', 'https://drive.google.com/file/d/1xzzRXrW6j4Z8b1zY0dWtNE_ERQ8PVsRM/view?usp=sharing');
 
 -- --------------------------------------------------------
 
@@ -132,11 +133,30 @@ CREATE TABLE `galeri` (
 
 INSERT INTO `galeri` (`id_galeri`, `keterangan`, `tanggal`, `gambar`) VALUES
 (1, 'Duta Kartini', '2026-04-02', 'galeri_1794126248_661.jpg'),
-(2, 'Arak Arakan', '2026-08-30', 'galeri_1794126207_784.jpg'),
-(3, 'PWK Bekisah', '2026-08-20', 'galeri_1794126175_505.jpg'),
 (4, 'MAKRAB', '2026-02-01', 'galeri_1794126150_653.jpg'),
-(5, 'Petarung', '2026-09-10', 'galeri_1794126120_451.jpg'),
 (6, 'Buka Bersama 2026', '2026-03-20', 'galeri_1794126288_283.jpg');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `kabinet`
+--
+
+CREATE TABLE `kabinet` (
+  `id_kabinet` int(11) NOT NULL,
+  `nama_kabinet` varchar(150) NOT NULL,
+  `deskripsi` text NOT NULL,
+  `gambar` varchar(255) NOT NULL,
+  `is_aktif` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `kabinet`
+--
+
+INSERT INTO `kabinet` (`id_kabinet`, `nama_kabinet`, `deskripsi`, `gambar`, `is_aktif`, `created_at`) VALUES
+(3, 'Kabinet Api Lentera', 'Kabinet Api Lentera menggambarkan keseimbangan antara semangat yang menyala dan arah yang jelas. Kabinet ini berkomitmen menjadikan HMPWK sebagai ruang bertumbuh yang progresif, berintegritas, dan berdaya saing, sekaligus mampu memberi terang bagi seluruh mahasiswa PWK dalam proses akademik, organisasi, dan implementasi terhadap Tri Dharma Perguruan Tinggi.', 'kabinet_1796904225_323.jpg', 1, '2026-12-10 19:03:45');
 
 -- --------------------------------------------------------
 
@@ -159,8 +179,6 @@ INSERT INTO `media_partner` (`id_partner`, `nama`, `logo`, `link`) VALUES
 (1, 'Himpunan Teknologi Informasi UBB', 'hmti.png', 'https://www.instagram.com/hmti_ubb?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=='),
 (2, 'BEM Fakultas Teknik UBB', 'bemfst.png', 'https://www.instagram.com/bemfst_ubb?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=='),
 (3, 'Himpunan Mahasiswa Teknik Pertambangan UBB', 'himata.png', 'https://www.instagram.com/himataubb?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=='),
-(4, 'Himpunan Teknologi Informasi UBB', 'hmti.png', 'https://www.instagram.com/hmti_ubb?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=='),
-(5, 'Himpunan Teknologi Informasi UBB', 'hmti.png', 'https://www.instagram.com/hmti_ubb?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw=='),
 (6, 'Himpunan Teknologi Informasi UBB', 'hmti.png', 'https://www.instagram.com/hmti_ubb?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==');
 
 -- --------------------------------------------------------
@@ -187,20 +205,18 @@ CREATE TABLE `pendaftaran_event` (
 --
 
 INSERT INTO `pendaftaran_event` (`id_pendaftaran`, `event_id`, `user_id`, `nama`, `jurusan`, `kontak`, `bukti_pembayaran`, `status_pendaftaran`, `catatan`, `tanggal_daftar`) VALUES
-(1, 6, 5, 'vegy', 'Teknologi Informasi', '084546272289', 'bukti_6_5_1791975599.jpeg', 'Pending', '', '2026-10-14 11:24:51'),
-(4, 1, 5, 'vegy', 'Teknologi Informasi', '084546272289', NULL, 'Diterima', NULL, '2026-10-14 13:06:12'),
-(6, 1, 6, 'Rama', 'Perencanaan Wilayah dan Kota', '084546272289', NULL, 'Ditolak', 'Mohon Maaf, Kuota seminar telah terisi penuh, untuk pengembalian dana silahkan hubungi 084282827331 dengan melampirkan ss riwayat pendaftaran ini', '2026-10-14 13:44:03'),
-(7, 5, 6, 'Rama', 'Perencanaan Wilayah dan Kota', '084546272289', NULL, 'Diterima', '', '2026-10-14 13:55:42'),
-(10, 5, 5, 'Vegy', 'Teknologi Informasi', '081438073407', NULL, 'Ditolak', 'Mohon Maaf, Kuota seminar telah terisi penuh, untuk pengembalian dana silahkan hubungi 084282827331 dengan melampirkan ss riwayat pendaftaran ini', '2026-10-16 04:56:47'),
-(11, 4, 15, 'Raditya Baswara', 'Teknologi Informasi', '0856787892886', 'bukti_4_15_1792338759.jpeg', 'Diterima', NULL, '2026-10-18 15:52:39'),
-(12, 6, 16, 'Monica Wulan Patricia', 'Perencanaan Wilayah dan Kota', '085260288272', 'bukti_6_16_1792420122.jpg', 'Diterima', NULL, '2026-10-19 14:28:42'),
-(13, 6, 14, 'Muhammad Albar', 'Teknologi Informasi', '0856787892886', 'bukti_6_14_1792492429.jpg', 'Ditolak', 'Mohon Maaf, Kuota seminar telah terisi penuh, untuk pengembalian dana silahkan hubungi 084282827331 dengan melampirkan ss riwayat pendaftaran ini', '2026-10-20 10:33:49'),
-(14, 3, 14, 'Muhammad Albar', 'Teknologi Informasi', '0856787892886', NULL, 'Diterima', NULL, '2026-10-20 10:38:50'),
-(17, 4, 6, 'Rama', 'Perencanaan Wilayah dan Kota', '0856787892886', 'bukti_4_6_1794301093.jpg', 'Diterima', NULL, '2026-11-10 08:58:13'),
-(18, 6, 22, 'Benediktus Flori', 'Perencanaan Wilayah dan Kota', '082182102954', 'bukti_6_22_1794302967.jpg', 'Diterima', NULL, '2026-11-10 09:29:27'),
-(19, 6, 23, 'M. Alkhaafidh', 'Perencanaan Wilayah dan Kota', '083157678277', 'bukti_6_23_1794317187.jpg', 'Diterima', NULL, '2026-11-10 13:26:27'),
-(21, 4, 24, 'Septiandi Darmawan', 'Teknologi Informasi', '083157678277', 'bukti_4_24_1794382270.png', 'Pending', 'Admin akan mengkonfirmasi pendaftaran anda paling lama dalam waktu 24 jam', '2026-11-11 07:31:10'),
-(22, 6, 13, 'Muhamad Danil', 'Teknologi Informasi', '083157678277', 'bukti_6_13_1794382418.png', 'Pending', 'Admin akan mengkonfirmasi pendaftaran anda paling lama dalam waktu 24 jam', '2026-11-11 07:33:38');
+(6, 1, 6, 'Rama', 'Perencanaan Wilayah dan Kota', '084546272289', NULL, 'Ditolak', 'Mohon Maaf, Kuota seminar telah terisi penuh, untuk pengembalian dana silahkan hubungi 084282827331 dengan melampirkan ss riwayat pendaftaran ini', '2026-10-14 20:44:03'),
+(7, 5, 6, 'Rama', 'Perencanaan Wilayah dan Kota', '084546272289', NULL, 'Diterima', '', '2026-10-14 20:55:42'),
+(10, 5, 5, 'Vegy', 'Teknologi Informasi', '081438073407', NULL, 'Ditolak', 'Mohon Maaf, Kuota seminar telah terisi penuh, untuk pengembalian dana silahkan hubungi 084282827331 dengan melampirkan ss riwayat pendaftaran ini', '2026-10-16 11:56:47'),
+(11, 4, 15, 'Raditya Baswara', 'Teknologi Informasi', '0856787892886', 'bukti_4_15_1792338759.jpeg', 'Diterima', NULL, '2026-10-18 22:52:39'),
+(12, 6, 16, 'Monica Wulan Patricia', 'Perencanaan Wilayah dan Kota', '085260288272', 'bukti_6_16_1792420122.jpg', 'Diterima', NULL, '2026-10-19 21:28:42'),
+(13, 6, 14, 'Muhammad Albar', 'Teknologi Informasi', '0856787892886', 'bukti_6_14_1792492429.jpg', 'Ditolak', 'Mohon Maaf, Kuota seminar telah terisi penuh, untuk pengembalian dana silahkan hubungi 084282827331 dengan melampirkan ss riwayat pendaftaran ini', '2026-10-20 17:33:49'),
+(14, 3, 14, 'Muhammad Albar', 'Teknologi Informasi', '0856787892886', NULL, 'Diterima', NULL, '2026-10-20 17:38:50'),
+(18, 6, 22, 'Benediktus Flori', 'Perencanaan Wilayah dan Kota', '082182102954', 'bukti_6_22_1794302967.jpg', 'Diterima', NULL, '2026-11-10 16:29:27'),
+(19, 6, 23, 'M. Alkhaafidh', 'Perencanaan Wilayah dan Kota', '083157678277', 'bukti_6_23_1794317187.jpg', 'Diterima', NULL, '2026-11-10 20:26:27'),
+(21, 4, 24, 'Septiandi Darmawan', 'Teknologi Informasi', '083157678277', 'bukti_4_24_1794382270.png', 'Pending', 'Admin akan mengkonfirmasi pendaftaran anda paling lama dalam waktu 24 jam', '2026-11-11 14:31:10'),
+(22, 6, 13, 'Muhamad Danil', 'Teknologi Informasi', '083157678277', 'bukti_6_13_1794382418.png', 'Pending', 'Admin akan mengkonfirmasi pendaftaran anda paling lama dalam waktu 24 jam', '2026-11-11 14:33:38'),
+(25, 6, 5, 'vegy', 'Teknologi Informasi', '084546272289', 'bukti_6_5_1796897829.jpg', 'Diterima', NULL, '2026-12-10 17:17:09');
 
 -- --------------------------------------------------------
 
@@ -222,11 +238,11 @@ CREATE TABLE `pengumuman` (
 --
 
 INSERT INTO `pengumuman` (`id`, `judul`, `isi`, `target`, `tanggal`, `created_at`) VALUES
-(1, 'Rapat Koordinasi Pengurus HIMA PWK', 'Diharapkan kehadiran seluruh fungsionaris pengurus harian dalam persiapan tengah tahunan program kerja pada:\r\n\r\n20 Juni 2026, 15.00 WIB, Studio PWK', 'anggota', '2026-06-13', '2026-10-27 13:46:41'),
-(4, 'Pengumuman Workshop Planer Ahli', 'Pendaftaran workshop menjadi planer yang hebat oleh bapak Karstunio resmi dibuka hari ini.', 'semua', '2026-08-20', '2026-10-27 13:46:41'),
-(5, 'Rapat Lokarya Vol 5 - Bagian 3 (Persiapan H-2 Minggu)', 'Rapat akan membahas mengenai kemajuan persiapan dari masing-masing divisi.\r\n\r\nDrescode: bebas pantas\r\nTempat: gazebo FST\r\nWaktu: 1 Novemner 2026, 15.00 WIB. \r\n\r\nMohon untuk dapat hadir tepat waktu.', 'anggota', '2026-10-27', '2026-10-27 14:05:02'),
-(8, 'Perayaan Malam Puncak Annual Event Planner x Planner Exhibition', 'Mari bergabung bersama kami dalam perayaan Annual Event Planner x Planner Exhibition di Alun Alun Merdeka Pangkal Pinang pada 20 November 2026 pukul 19.00 WIB.', 'non_anggota', '2026-10-27', '2026-10-27 14:07:47'),
-(9, 'Pembagian Penghargaan Kepengurusan', 'Dalam rangka mengapresiasi para anggota kami mengajak para anggota pengurus untuk hadir dalam acara penghargaan kepengurusan 2025/2026 Pada:\r\n\r\n10 November 2026, 08.00 WIB, Studio PWK\r\n\r\nCatatatn: harap menggunakan PDH dan bisa hadir tepat waktu', 'anggota', '2026-10-27', '2026-10-27 14:07:52');
+(1, 'Rapat Koordinasi Pengurus HIMA PWK', 'Diharapkan kehadiran seluruh fungsionaris pengurus harian dalam persiapan tengah tahunan program kerja pada:\r\n\r\n20 Juni 2026, 15.00 WIB, Studio PWK', 'anggota', '2026-06-13', '2026-10-27 20:46:41'),
+(4, 'Pengumuman Workshop Planer Ahli', 'Pendaftaran workshop menjadi planer yang hebat oleh bapak Karstunio resmi dibuka hari ini.', 'semua', '2026-08-20', '2026-10-27 20:46:41'),
+(5, 'Rapat Lokarya Vol 5 - Bagian 3 (Persiapan H-2 Minggu)', 'Rapat akan membahas mengenai kemajuan persiapan dari masing-masing divisi.\r\n\r\nDrescode: bebas pantas\r\nTempat: gazebo FST\r\nWaktu: 1 Novemner 2026, 15.00 WIB. \r\n\r\nMohon untuk dapat hadir tepat waktu.', 'anggota', '2026-10-27', '2026-10-27 21:05:02'),
+(8, 'Perayaan Malam Puncak Annual Event Planner x Planner Exhibition', 'Mari bergabung bersama kami dalam perayaan Annual Event Planner x Planner Exhibition di Alun Alun Merdeka Pangkal Pinang pada 20 November 2026 pukul 19.00 WIB.', 'non_anggota', '2026-10-27', '2026-10-27 21:07:47'),
+(9, 'Pembagian Penghargaan Kepengurusan', 'Dalam rangka mengapresiasi para anggota kami mengajak para anggota pengurus untuk hadir dalam acara penghargaan kepengurusan 2025/2026 Pada:\r\n\r\n10 November 2026, 08.00 WIB, Studio PWK\r\n\r\nCatatatn: harap menggunakan PDH dan bisa hadir tepat waktu', 'anggota', '2026-10-27', '2026-10-27 21:07:52');
 
 -- --------------------------------------------------------
 
@@ -247,13 +263,13 @@ CREATE TABLE `pesan_kontak` (
 --
 
 INSERT INTO `pesan_kontak` (`id_pesan`, `nama`, `email`, `pesan`, `tanggal_kirim`) VALUES
-(1, 'Ahmad Fauzi', 'ahmad.fauzi@gmail.com', 'Halo pengurus HMPWK, kami dari himpunan universitas tetangga ingin mengajak kerja sama studi banding.', '2026-10-29 13:58:14'),
-(2, 'Siti Nurhaliza', 'sitinur@gmail.com', 'Selamat siang, apakah seminar nasional PWK terbuka untuk mahasiswa dari luar UBB? Terima kasih.', '2026-10-28 13:58:14'),
-(3, 'Askar', 'askar@gmail.com', 'hallo kak aku mau gabung hmpwk gimana caranya ya', '2026-10-29 14:12:40'),
-(5, 'vernando', 'vernando@gmail.com', 'halo kak tes', '2026-11-03 18:03:23'),
-(7, 'dd', 'vegyganteng131106@gmail.com', 'a', '2026-11-03 18:11:42'),
-(8, 'Benediktus Flori', 'vegyganteng131106@gmail.com', 'aaa', '2026-11-10 13:31:27'),
-(9, 'Benediktus Flori', 'vegyganteng131106@gmail.com', 'aaa', '2026-11-10 13:31:30');
+(1, 'Ahmad Fauzi', 'ahmad.fauzi@gmail.com', 'Halo pengurus HMPWK, kami dari himpunan universitas tetangga ingin mengajak kerja sama studi banding.', '2026-10-29 20:58:14'),
+(2, 'Siti Nurhaliza', 'sitinur@gmail.com', 'Selamat siang, apakah seminar nasional PWK terbuka untuk mahasiswa dari luar UBB? Terima kasih.', '2026-10-28 20:58:14'),
+(3, 'Askar', 'askar@gmail.com', 'hallo kak aku mau gabung hmpwk gimana caranya ya', '2026-10-29 21:12:40'),
+(5, 'vernando', 'vernando@gmail.com', 'halo kak tes', '2026-11-04 01:03:23'),
+(7, 'dd', 'vegyganteng131106@gmail.com', 'a', '2026-11-04 01:11:42'),
+(8, 'Benediktus Flori', 'vegyganteng131106@gmail.com', 'aaa', '2026-11-10 20:31:27'),
+(9, 'Benediktus Flori', 'vegyganteng131106@gmail.com', 'aaa', '2026-11-10 20:31:30');
 
 -- --------------------------------------------------------
 
@@ -304,14 +320,10 @@ INSERT INTO `proker` (`id_proker`, `nama_proker`, `deskripsi`, `departemen`, `ga
 (7, 'BINA DESA', 'Program Bina Desa Himpunan Mahasiswa Perencanaan Wilayah dan Kota (HMPWK) Universitas Bangka Belitung merupakan kegiatan pengabdian masyarakat yang bertujuan untuk mendorong pembangunan desa secara berkelanjutan melalui pendekatan partisipatif. Kegiatan ini mengajak mahasiswa untuk terjun langsung ke lapangan, bekerja sama dengan pemerintah desa, masyarakat, dan mitra terkait dalam merancang serta melaksanakan program yang bermanfaat bagi warga.', 'TERAS', 'proker_1794123177_317.jpg'),
 (8, 'ARAK ARAKAN', 'Arak-Arakan HMPWK UBB adalah program kerja tahunan yang diselenggarakan oleh Himpunan Mahasiswa Perencanaan Wilayah dan Kota (HMPWK) Universitas Bangka Belitung sebagai bentuk apresiasi dan perayaan bagi para wisudawan. Kegiatan ini menjadi momen penuh semangat, kebersamaan, dan kreativitas, di mana seluruh anggota himpunan, alumni, serta mahasiswa turut berpartisipasi dalam mengiringi wisudawan menuju lokasi acara wisuda.', 'PSDM (Pengembangan Sumber Daya Mahasiswa)', 'proker_1794123326_588.jpg'),
 (9, 'Video Profil HMPWK', 'Program kerja yang bertujuan untuk memperkenalkan profil, identitas, serta kegiatan HMPWK, dalam bentuk publikasikan video singkat.', 'KOMINFO (Komunikasi, Media & Informasi)', 'proker_1794124321_240.jpg'),
-(10, 'AKAK', 'Pembuatan live report dan dokumentasi visual setiap kegiatan HMPWK sebagai bentuk publikasi dan arsip organisasi. Dengan penamaan “a day with HMPWK”', 'KOMINFO (Komunikasi, Media & Informasi)', 'proker_1794124282_455.jpg'),
 (11, 'Information Reminder', 'Penyampaian informasi terkini terkait hal-hal penting seputar Program Studi Perencanaan Wilayah dan Kota (PWK). Kerja sama dengan TRIPEN yang dinamakan PLANKNOW', 'KOMINFO (Komunikasi, Media & Informasi)', 'proker_1794123723_340.jpg'),
 (12, 'PWK berbagi', 'Program kerja PWK berbagi merupakan proker yang diman dilaksanakan pada bulan suci Ramadan. Proker tersebut bertujuan untuk memberikan sedikit rezeki yang kida dapat kepada orang yang membutuhkan dengan harapan apapun yang kita bagikan akan mendapatkan karunia dari Tuhan Yang Maha Esa.', 'AGSOS (Agama dan Sosial)', 'proker_1794123793_197.jpg'),
 (13, 'PlanKnow', 'Penyampaian informasi berupa materi maupun sekedar fyi yang akan di bagikan di media sosial HMPWK.', 'TRIPEN (Tri Dharma Perguruan Tinggi)', 'proker_1794123992_128.jpg'),
-(14, 'Course Perencanaan', 'Course pembelajaran tentang sorfware yang dilaksanakan khusus bagi mahasiswa pwk yang bergabung tidak menggunakan dana lingkungan kampus UBB dalam himpunan', 'TRIPEN (Tri Dharma Perguruan Tinggi)', 'proker_1794124417_798.jpg'),
-(15, 'Bea-Share', 'Mencari informasi beasiswa dan Membagikan lewat Instagram HmpwkUBB', 'HUMAKESMA (Hubungan Masyarakat dan Kesejahteraan Masyarakat)', 'proker_1794124474_784.jpg'),
-(16, 'Door to Door', 'Melakukan kunjungan antar himpunan ke himpunan lainnya', 'HUMAKESMA (Hubungan Masyarakat dan Kesejahteraan Masyarakat)', 'proker_1794124505_578.jpg'),
-(17, 'PETARUNG', 'merupakan wadah bagi mahasiswa', 'PSDM (Pengembangan Sumber Daya Mahasiswa)', 'proker_1794315014_398.jpg');
+(15, 'Bea-Share', 'Mencari informasi beasiswa dan Membagikan lewat Instagram HmpwkUBB', 'HUMAKESMA (Hubungan Masyarakat dan Kesejahteraan Masyarakat)', 'proker_1794124474_784.jpg');
 
 -- --------------------------------------------------------
 
@@ -341,14 +353,16 @@ CREATE TABLE `surat` (
 --
 
 INSERT INTO `surat` (`id`, `user_id`, `nama_lengkap`, `nim`, `no_hp`, `jenis_surat`, `perihal`, `keterangan`, `file_pengajuan`, `file_balasan`, `catatan_admin`, `status`, `tanggal_pengajuan`, `tanggal_selesai`) VALUES
-(1, 6, 'Rama', '1102422045', '083157678277', 'Surat Izin Kegiatan Makrab', 'Permohonan Makrab', 'Untuk makrab himpunan kak', NULL, 'surat_1_1792594469.pdf', '', 'Selesai', '2026-10-21 14:06:58', '2026-10-21 16:54:29'),
-(3, 5, 'Vegy', '1102411054', '083157678277', 'Surat Keterangan aktif Organisasi', 'untuk beasiswa', 'untuk beasiswa', NULL, NULL, '', 'Proses', '2026-10-21 14:34:07', '2026-10-27 16:44:31'),
-(6, 6, 'Rama', '1102422045', '083157678277', 'Surat Rekomendasi', 'Permohonan Makrab', '', NULL, NULL, 'tolong perjelas jenis surat dan perihalnya, tidak singkron ini', 'Ditolak', '2026-10-27 11:36:56', NULL),
-(7, 6, 'Rama', '1102422045', '083157678277', 'Surat Tugas', 'Musyawarah Wilayah', 'Tanggal keberangkatan dinas  20-26 November, surat sudah harus selesai tanggal 18 November', NULL, NULL, '', 'Proses', '2026-10-27 11:40:28', '2026-11-08 05:04:19'),
-(12, 18, 'mentari', '12312345', '083157678277', 'Surat Keterangan Aktif Organisasi', 'untuk beasiswa', 'TES', NULL, 'surat_12_1793858309.docx', '', 'Selesai', '2026-11-05 05:57:34', '2026-11-05 06:58:29'),
-(13, 18, 'mentari', '12312345', '083157678277', 'Surat Rekomendasi', 'tes', 'tes', NULL, NULL, 'data kurang', 'Ditolak', '2026-11-05 05:59:49', NULL),
-(15, 22, 'Benediktus Flori', '1092411026', '086856887788', 'Surat Rekomendasi', 'surat pernikahan rekomendasi rama dan rini dan jesica', 'tangggal 3', NULL, 'surat_15_1794303133.docx', '', 'Selesai', '2026-11-10 09:31:28', '2026-11-10 10:32:13'),
-(16, 23, 'M. Alkhaafidh', '1092411038', '083157678277', 'Surat Keterangan Aktif Organisasi', 'Permohonan Makrab', '', NULL, 'surat_16_1794317380.docx', '', 'Selesai', '2026-11-10 13:28:52', '2026-11-10 14:29:40');
+(1, 6, 'Rama', '1102422045', '083157678277', 'Surat Izin Kegiatan Makrab', 'Permohonan Makrab', 'Untuk makrab himpunan kak', NULL, 'surat_1_1792594469.pdf', '', 'Selesai', '2026-10-21 21:06:58', '2026-10-21 16:54:29'),
+(3, 5, 'Vegy', '1102411054', '083157678277', 'Surat Keterangan aktif Organisasi', 'untuk beasiswa', 'untuk beasiswa', NULL, NULL, '', 'Proses', '2026-10-21 21:34:07', '2026-10-27 16:44:31'),
+(6, 6, 'Rama', '1102422045', '083157678277', 'Surat Rekomendasi', 'Permohonan Makrab', '', NULL, NULL, 'tolong perjelas jenis surat dan perihalnya, tidak singkron ini', 'Ditolak', '2026-10-27 18:36:56', NULL),
+(7, 6, 'Rama', '1102422045', '083157678277', 'Surat Tugas', 'Musyawarah Wilayah', 'Tanggal keberangkatan dinas  20-26 November, surat sudah harus selesai tanggal 18 November', NULL, NULL, '', 'Proses', '2026-10-27 18:40:28', '2026-11-08 05:04:19'),
+(12, 18, 'mentari', '12312345', '083157678277', 'Surat Keterangan Aktif Organisasi', 'untuk beasiswa', 'TES', NULL, 'surat_12_1793858309.docx', '', 'Selesai', '2026-11-05 12:57:34', '2026-11-05 06:58:29'),
+(13, 18, 'mentari', '12312345', '083157678277', 'Surat Rekomendasi', 'tes', 'tes', NULL, NULL, 'data kurang', 'Ditolak', '2026-11-05 12:59:49', NULL),
+(15, 22, 'Benediktus Flori', '1092411026', '086856887788', 'Surat Rekomendasi', 'surat pernikahan rekomendasi rama dan rini dan jesica', 'tangggal 3', NULL, 'surat_15_1794303133.docx', '', 'Selesai', '2026-11-10 16:31:28', '2026-11-10 10:32:13'),
+(16, 23, 'M. Alkhaafidh', '1092411038', '083157678277', 'Surat Keterangan Aktif Organisasi', 'Permohonan Makrab', '', NULL, 'surat_16_1794317380.docx', '', 'Selesai', '2026-11-10 20:28:52', '2026-11-10 14:29:40'),
+(20, 6, 'Rama', '1102422045', '083157678277', 'Surat Keterangan Aktif Organisasi', 'beasiswa', '', NULL, 'surat_20_1796001855.pdf', '', 'Selesai', '2026-11-30 08:23:23', '2026-11-30 02:24:15'),
+(21, 6, 'Rama', '1102422045', '083157678277', 'Surat Keterangan Aktif Organisasi', 'Surat untuk mendaftar beasiswa', '', NULL, NULL, NULL, 'Diajukan', '2026-12-10 17:20:49', NULL);
 
 -- --------------------------------------------------------
 
@@ -397,6 +411,12 @@ ALTER TABLE `events`
 --
 ALTER TABLE `galeri`
   ADD PRIMARY KEY (`id_galeri`);
+
+--
+-- Indeks untuk tabel `kabinet`
+--
+ALTER TABLE `kabinet`
+  ADD PRIMARY KEY (`id_kabinet`);
 
 --
 -- Indeks untuk tabel `media_partner`
@@ -478,6 +498,12 @@ ALTER TABLE `galeri`
   MODIFY `id_galeri` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
+-- AUTO_INCREMENT untuk tabel `kabinet`
+--
+ALTER TABLE `kabinet`
+  MODIFY `id_kabinet` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT untuk tabel `media_partner`
 --
 ALTER TABLE `media_partner`
@@ -487,7 +513,7 @@ ALTER TABLE `media_partner`
 -- AUTO_INCREMENT untuk tabel `pendaftaran_event`
 --
 ALTER TABLE `pendaftaran_event`
-  MODIFY `id_pendaftaran` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id_pendaftaran` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT untuk tabel `pengumuman`
@@ -517,7 +543,7 @@ ALTER TABLE `proker`
 -- AUTO_INCREMENT untuk tabel `surat`
 --
 ALTER TABLE `surat`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT untuk tabel `users`
@@ -541,6 +567,8 @@ ALTER TABLE `pendaftaran_event`
 --
 ALTER TABLE `surat`
   ADD CONSTRAINT `surat_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+SET FOREIGN_KEY_CHECKS = 1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

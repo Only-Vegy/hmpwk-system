@@ -329,10 +329,10 @@ $prefill_kontak = $_POST['kontak'] ?? ($pendaftaran_lama['kontak'] ?? '');
       <!-- Informasi Pembayaran (BRI & QRIS) jika event berbayar -->
       <?php if ($is_berbayar): ?>
         <div class="payment-info-container">
-          <div class="bank-account-row">
+          <!-- <div class="bank-account-row">
             <span class="bank-logo-badge"><i class="fas fa-university"></i> BANK</span>
             <span> BRI : 023823021310238331</span>
-          </div>
+          </div> -->
 
           <div class="qris-section">
             <div class="qris-label-wrap">

@@ -50,6 +50,41 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
   }
+  // Switch Informasi Kabinet via Dropdown di Halaman Tentang
+  const selectKabinet = document.getElementById('selectKabinet');
+  if (selectKabinet) {
+    const kabinetImg = document.getElementById('kabinetImg');
+    const kabinetNama = document.getElementById('kabinetNama');
+    const kabinetDeskripsi = document.getElementById('kabinetDeskripsi');
+
+    selectKabinet.addEventListener('change', function() {
+      const opt = selectKabinet.options[selectKabinet.selectedIndex];
+      if (!opt) return;
+
+      const nama = opt.getAttribute('data-nama') || '';
+      const deskripsi = opt.getAttribute('data-deskripsi') || '';
+      const gambar = opt.getAttribute('data-gambar') || '../../assets/image/logo_hmpwk.jpg';
+
+      if (kabinetImg) {
+        kabinetImg.src = gambar;
+        kabinetImg.alt = nama;
+      }
+      if (kabinetNama) {
+        kabinetNama.textContent = nama;
+      }
+      if (kabinetDeskripsi) {
+        // Render line breaks safely without HTML injection
+        kabinetDeskripsi.textContent = '';
+        const lines = deskripsi.split(/\r?\n/);
+        lines.forEach(function(line, i) {
+          kabinetDeskripsi.appendChild(document.createTextNode(line));
+          if (i < lines.length - 1) {
+            kabinetDeskripsi.appendChild(document.createElement('br'));
+          }
+        });
+      }
+    });
+  }
 });
 
 // Toggle Show/Hide Password

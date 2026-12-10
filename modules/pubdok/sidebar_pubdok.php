@@ -32,6 +32,12 @@ $current_page = basename($_SERVER['PHP_SELF']);
         <span>Data Anggota</span>
       </a>
     </li>
+    <li class="<?= ($current_page == 'kelola_kabinet.php') ? 'active' : '' ?>">
+      <a href="/hmpwk-system/modules/pubdok/kelola_kabinet.php">
+        <span class="sidebar-icon"><i class="fas fa-landmark"></i></span>
+        <span>Informasi Kabinet</span>
+      </a>
+    </li>
     <li class="<?= ($current_page == 'kelola_proker.php') ? 'active' : '' ?>">
       <a href="/hmpwk-system/modules/pubdok/kelola_proker.php">
         <span class="sidebar-icon"><i class="fas fa-tasks"></i></span>

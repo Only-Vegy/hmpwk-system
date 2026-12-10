@@ -1,16 +1,32 @@
 <?php
 require_once '../../config/koneksi.php';
+
+// Mode halaman: portal event aktif (default) atau arsip event yang sudah ditutup
+$is_arsip = (isset($_GET['tab']) && $_GET['tab'] === 'arsip');
+
 // Filter berdasarkan jenis_event, biaya, dan urutan
 $kategori = isset($_GET['kategori']) ? $_GET['kategori'] : 'Semua';
 $biaya = isset($_GET['biaya']) ? $_GET['biaya'] : 'Semua';
 $sort = isset($_GET['sort']) ? $_GET['sort'] : 'terbaru';
 
+$today = date('Y-m-d');
 $whereClauses = [];
+$params = [];
+
+if ($is_arsip) {
+    $whereClauses[] = "(pendaftaran_dibuka = 0 OR waktu < ?)";
+    $params[] = $today;
+} else {
+    $whereClauses[] = "(COALESCE(pendaftaran_dibuka, 1) = 1 AND waktu >= ?)";
+    $params[] = $today;
+}
 
 if ($kategori === 'Seminar') {
-    $whereClauses[] = "jenis_event = 'Seminar'";
+    $whereClauses[] = "jenis_event = ?";
+    $params[] = 'Seminar';
 } elseif ($kategori === 'Lomba') {
-    $whereClauses[] = "jenis_event = 'Lomba'";
+    $whereClauses[] = "jenis_event = ?";
+    $params[] = 'Lomba';
 }
 
 if ($biaya === 'Gratis') {
@@ -19,19 +35,18 @@ if ($biaya === 'Gratis') {
     $whereClauses[] = "biaya > 0";
 }
 
-$whereSql = "";
-if (count($whereClauses) > 0) {
-    $whereSql = "WHERE " . implode(" AND ", $whereClauses);
-}
+$whereSql = "WHERE " . implode(" AND ", $whereClauses);
 
-$orderSql = "ORDER BY id_event DESC"; // Default terbaru
+$orderSql = "ORDER BY waktu DESC, id_event DESC";
 if ($sort === 'terdekat') {
-    $orderSql = "ORDER BY waktu ASC"; // Tanggal terdekat
+    $orderSql = "ORDER BY waktu ASC, id_event ASC";
 } elseif ($sort === 'terbaru') {
-    $orderSql = "ORDER BY waktu DESC";
+    $orderSql = "ORDER BY waktu DESC, id_event DESC";
 }
 
-$query_event = mysqli_query($koneksi, "SELECT * FROM events $whereSql $orderSql");
+$stmtEvent = $pdo->prepare("SELECT * FROM events $whereSql $orderSql");
+$stmtEvent->execute($params);
+$events = $stmtEvent->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -39,7 +54,7 @@ $query_event = mysqli_query($koneksi, "SELECT * FROM events $whereSql $orderSql"
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal EVENT HMPWK</title>
+  <title><?= $is_arsip ? 'Arsip Event - HMPWK' : 'Portal EVENT HMPWK' ?></title>
   <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
@@ -48,13 +63,16 @@ $query_event = mysqli_query($koneksi, "SELECT * FROM events $whereSql $orderSql"
 
   <div class="section-divider">
       <span class="line"></span>
-      <h2 class="section-title">PORTAL EVENT</h2>
+      <h2 class="section-title"><?= $is_arsip ? 'ARSIP EVENT' : 'PORTAL EVENT' ?></h2>
       <span class="line"></span>
     </div>
 
     <!-- Tombol Filter Event -->
     <div class="event-filter">
         <form action="" method="GET" class="event-filter-form">
+            <?php if ($is_arsip): ?>
+                <input type="hidden" name="tab" value="arsip">
+            <?php endif; ?>
             <div class="event-filter-select-wrapper">
                 <select name="kategori" onchange="this.form.submit()" class="event-filter-select">
                     <option value="Semua" <?php echo ($kategori == 'Semua') ? 'selected' : ''; ?>>Semua Kategori</option>
@@ -86,34 +104,34 @@ $query_event = mysqli_query($koneksi, "SELECT * FROM events $whereSql $orderSql"
     </div>
 
     <div class="event-container">
-      <?php if(mysqli_num_rows($query_event) > 0): ?>
-        <?php while ($data = mysqli_fetch_assoc($query_event)) { 
+      <?php if (count($events) > 0): ?>
+        <?php foreach ($events as $data): 
           $tgl_ev = substr((string)$data['waktu'], 0, 10);
-          $is_waktu_lewat = ($tgl_ev < date('Y-m-d'));
+          $is_waktu_lewat = ($tgl_ev < $today);
           $is_pendaftaran_tutup = ((isset($data['pendaftaran_dibuka']) && (int)$data['pendaftaran_dibuka'] === 0) || $is_waktu_lewat);
         ?>
           <div class="event-card" data-aos="fade-up">
             <!-- Poster Event (Kiri) -->
             <div class="event-image">
-              <img src="../../assets/image/events/<?php echo $data['gambar']; ?>">
+              <img src="../../assets/image/events/<?= htmlspecialchars($data['gambar'] ?? '') ?>" alt="<?= htmlspecialchars($data['nama_event'] ?? 'Poster Event') ?>">
             </div>
 
             <!-- Detail Event (Kanan) -->
             <div class="event-details">
-              <h3 class="event-title"><?php echo $data['nama_event']; ?></h3>
+              <h3 class="event-title"><?= htmlspecialchars($data['nama_event'] ?? '') ?></h3>
               <p class="event-description">
                 <?php
-                $deskripsi = strip_tags($data['deskripsi']);
-                echo (strlen($deskripsi) > 400) ? substr($deskripsi, 0, 400) . '...' : $deskripsi;
+                $deskripsi = strip_tags($data['deskripsi'] ?? '');
+                echo htmlspecialchars((strlen($deskripsi) > 400) ? substr($deskripsi, 0, 400) . '...' : $deskripsi);
                 ?>
               </p>
 
               <div class="event-info">
-                <p><strong>Kategori:</strong> <?php echo $data['jenis_event']; ?></p>
-                <p><strong>KUOTA:</strong> <?php echo $data['kuota']; ?></p>
-                <p><strong>Pelaksanaan:</strong> <?php echo date('F d, Y', strtotime($data['waktu'])); ?></p>
+                <p><strong>Kategori:</strong> <?= htmlspecialchars($data['jenis_event'] ?? '') ?></p>
+                <p><strong>KUOTA:</strong> <?= (int)($data['kuota'] ?? 0) ?></p>
+                <p><strong>Pelaksanaan:</strong> <?= date('F d, Y', strtotime($data['waktu'])) ?></p>
                 <p><strong>Biaya:</strong> 
-                  <?php echo (isset($data['biaya']) && $data['biaya'] > 0) ? 'Rp ' . number_format($data['biaya'], 0, ',', '.') : 'Gratis'; ?>
+                  <?= (isset($data['biaya']) && $data['biaya'] > 0) ? 'Rp ' . number_format($data['biaya'], 0, ',', '.') : 'Gratis'; ?>
                 </p>
                 <p><strong>Status:</strong> 
                   <?php if ($is_waktu_lewat): ?>
@@ -131,15 +149,15 @@ $query_event = mysqli_query($koneksi, "SELECT * FROM events $whereSql $orderSql"
                   DITUTUP
                 </button>
               <?php elseif (isset($_SESSION['user_id'])): ?>
-                <a href="/hmpwk-system/modules/user/detail_event.php?id=<?php echo $data['id_event']; ?>" class="btn-daftar">DAFTAR</a>
+                <a href="/hmpwk-system/modules/user/detail_event.php?id=<?= (int)$data['id_event'] ?>" class="btn-daftar">DAFTAR</a>
               <?php else: ?>
                 <a href="/hmpwk-system/modules/auth/login.php" class="btn-daftar" onclick="alert('Anda harus login terlebih dahulu!');">DAFTAR</a>
               <?php endif; ?>
             </div>
           </div>
-        <?php } ?>
+        <?php endforeach; ?>
       <?php else: ?>
-        <p class="empty-message">Belum ada event untuk kategori ini.</p>
+        <p class="empty-message"><?= $is_arsip ? 'Belum ada arsip event yang ditutup.' : 'Belum ada event untuk kategori ini.' ?></p>
       <?php endif; ?>
     </div>
   <?php include '../../includes/footer.php'; ?>

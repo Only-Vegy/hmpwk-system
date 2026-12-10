@@ -34,6 +34,7 @@ $user_role = isset($_SESSION['role']) ? $_SESSION['role'] : null;
           </a>
           <ul class="dropdown-menu">
             <li><a href="/hmpwk-system/modules/public/tentang.php#tentang">Tentang Kami</a></li>
+            <li><a href="/hmpwk-system/modules/public/tentang.php#kabinet">Informasi Kabinet</a></li>
             <li><a href="/hmpwk-system/modules/public/tentang.php#struktur">Struktur Organisasi</a></li>
             <li><a href="/hmpwk-system/modules/public/tentang.php#proker">Program Kerja</a></li>
             <li><a href="/hmpwk-system/modules/public/tentang.php#galeri">Galeri</a></li>
@@ -57,6 +58,7 @@ $user_role = isset($_SESSION['role']) ? $_SESSION['role'] : null;
           </a>
           <ul class="dropdown-menu">
             <li><a href="/hmpwk-system/modules/public/event.php">Semua Event</a></li>
+            <li><a href="/hmpwk-system/modules/public/event.php?tab=arsip">Arsip Event</a></li>
             <?php if($is_logged_in && in_array($user_role, ['anggota', 'non_anggota'])): ?>
             <li><a href="/hmpwk-system/modules/user/event_terdaftar.php">Riwayat Pendaftaran</a></li>
             <?php endif; ?>
